@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Chrono-Watt 3D</title>
+    <style>
+        body {
+            margin: 0;
+            background: #020617;
+            overflow: hidden;
+        }
+    </style>
+</head>
+<body>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.158.0/build/three.min.js"></script>
+
+<script>
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x020617);
+
+    const camera = new THREE.PerspectiveCamera(
+        75,
+        window.innerWidth / window.innerHeight,
+        0.1,
+        1000
+    );
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true });
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    document.body.appendChild(renderer.domElement);
+
+    // 🔥 LIGHTS
+    const light = new THREE.PointLight(0xffffff, 2);
+    light.position.set(5, 5, 5);
+    scene.add(light);
+
+    // 🏭 MACHINES (CUBES)
+    const geometry = new THREE.BoxGeometry();
+
+    const material1 = new THREE.MeshStandardMaterial({ color: 0x22c55e });
+    const material2 = new THREE.MeshStandardMaterial({ color: 0xef4444 });
+    const material3 = new THREE.MeshStandardMaterial({ color: 0x3b82f6 });
+
+    const cube1 = new THREE.Mesh(geometry, material1);
+    cube1.position.x = -2;
+
+    const cube2 = new THREE.Mesh(geometry, material2);
+    cube2.position.x = 0;
+
+    const cube3 = new THREE.Mesh(geometry, material3);
+    cube3.position.x = 2;
+
+    scene.add(cube1, cube2, cube3);
+
+    // 🎥 CAMERA
+    camera.position.z = 5;
+
+    // 🔄 ANIMATION LOOP
+    function animate() {
+        requestAnimationFrame(animate);
+
+        cube1.rotation.y += 0.01;
+        cube2.rotation.y += 0.01;
+        cube3.rotation.y += 0.01;
+
+        renderer.render(scene, camera);
+    }
+
+    animate();
+
+    // 📱 RESPONSIVE
+    window.addEventListener('resize', () => {
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        camera.aspect = window.innerWidth / window.innerHeight;
+        camera.updateProjectionMatrix();
+    });
+</script>
+
+</body>
+</html>
